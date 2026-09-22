@@ -1,1 +1,1 @@
-# sattelite
+# satellite
