@@ -1,6 +1,6 @@
 //! Types exposed to Godot.
 //!
-//! Purely glue code. Does *not* attempt to map onto Godot concepts.
+//! Purely glue code. Does *not* attempt to map perfectly onto Godot concepts.
 
 #![warn(clippy::pedantic)]
 #![warn(clippy::allow_attributes_without_reason)]
@@ -15,7 +15,11 @@
 
 use godot::prelude::*;
 
-mod dungeon;
+pub(crate) mod creature;
+
+pub(crate) mod dungeon;
+
+pub(crate) mod action;
 
 struct LizardStateExtension;
 

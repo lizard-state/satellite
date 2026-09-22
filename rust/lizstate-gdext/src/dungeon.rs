@@ -1,6 +1,8 @@
 use godot::prelude::*;
 use lizstate_dungeon::prelude::*;
 
+use crate::creature::CreatureSnapshot;
+
 #[derive(GodotClass)]
 #[class(init)]
 struct DungeonModel {
@@ -38,31 +40,5 @@ impl DungeonModel {
             .expect("user passed an index in bounds");
         let snapshot = CreatureSnapshot::from(creature);
         Gd::from_object(snapshot)
-    }
-}
-
-#[derive(GodotClass)]
-#[class(init)]
-struct CreatureSnapshot {
-    #[export]
-    position: Vector2i,
-}
-
-impl From<&Creature> for CreatureSnapshot {
-    fn from(value: &Creature) -> Self {
-        Self {
-            position: Vector2i::new(value.pos.0.into(), value.pos.1.into()),
-        }
-    }
-}
-
-impl TryFrom<&CreatureSnapshot> for Creature {
-    type Error = ();
-
-    fn try_from(value: &CreatureSnapshot) -> Result<Self, Self::Error> {
-        #[allow(clippy::cast_possible_truncation, reason = "lazy")]
-        Ok(Creature {
-            pos: Absolute(value.position.x as i16, value.position.y as i16),
-        })
     }
 }
