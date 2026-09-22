@@ -1,6 +1,9 @@
 use godot::prelude::*;
 use lizstate_dungeon::prelude::*;
 
+use crate::action::ConfirmAction;
+use crate::action::StepAction;
+
 /// A `Creature` as a Godot `RefCounted`.
 ///
 /// "Snapshot" because its copied when received from Rust.
@@ -33,3 +36,26 @@ impl TryFrom<&CreatureSnapshot> for Creature {
 }
 
 impl CreatureSnapshot {}
+
+/// One way conversion to Godot.
+/// Eagerly converts dictionary values.
+pub(crate) fn creature_actions_to_dict(actions: CreatureActions) -> Dictionary<GString, Variant> {
+    let mut out = Dictionary::new();
+
+    out.set("wait", &action_to_variant(actions.wait));
+    out.set("step", &option_to_variant(actions.step));
+
+    out
+}
+
+fn action_to_variant(action: Action) -> Variant {
+    match action {
+        Action::Confirm(visited) => Gd::from_object(ConfirmAction { visited }).to_variant(),
+        Action::Step(visited) => Gd::from_object(StepAction { visited }).to_variant(),
+        _ => panic!("Unhandled Action type"),
+    }
+}
+
+fn option_to_variant(opt: Option<Action>) -> Variant {
+    opt.map_or(Variant::nil(), action_to_variant)
+}

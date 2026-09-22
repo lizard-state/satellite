@@ -2,6 +2,7 @@ use godot::prelude::*;
 use lizstate_dungeon::prelude::*;
 
 use crate::creature::CreatureSnapshot;
+use crate::creature::creature_actions_to_dict;
 
 #[derive(GodotClass)]
 #[class(init)]
@@ -15,9 +16,16 @@ struct DungeonModel {
 impl DungeonModel {
     #[func]
     fn push_creature(&mut self, creature: Gd<CreatureSnapshot>) {
-        let creature = creature.bind();
+        let creature = &*creature.bind();
         self.model
-            .push_creature(Creature::try_from(&*creature).expect("dont care"));
+            .push_creature(Creature::try_from(creature).expect("dont care"));
+    }
+
+    #[func]
+    fn get_creature_actions(&self) -> Variant {
+        let actions =
+            creature_actions_to_dict(self.model.get_creature(0).expect("yep").get_actions());
+        actions.to_godot().to_variant()
     }
 
     #[func]

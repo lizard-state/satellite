@@ -12,6 +12,7 @@
     clippy::needless_pass_by_value,
     reason = "Passing a Gd<T> to a function exposed to Godot"
 )]
+#![allow(dead_code, reason = "growing pains")]
 
 use godot::prelude::*;
 
