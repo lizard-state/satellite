@@ -4,9 +4,18 @@
 
 #![warn(clippy::pedantic)]
 #![warn(clippy::allow_attributes_without_reason)]
-#![warn(clippy::unwrap_used)]
+#![warn(
+    clippy::unwrap_used,
+    reason = "its ok to panic, but i'd prefer if theres a message"
+)]
+#![allow(
+    clippy::needless_pass_by_value,
+    reason = "Passing a Gd<T> to a function exposed to Godot"
+)]
 
 use godot::prelude::*;
+
+mod dungeon;
 
 struct LizardStateExtension;
 

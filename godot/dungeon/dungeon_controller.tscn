@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://r68j5u4xrxwn"]
+
+[ext_resource type="Script" uid="uid://8l0eb81mymew" path="res://dungeon/dungeon_controller.gd" id="1_cy81a"]
+[ext_resource type="Script" uid="uid://crdkfd6ddhpam" path="res://dungeon/dungeon_view/dungeon_view.gd" id="2_62845"]
+[ext_resource type="Texture2D" uid="uid://c2x3b3o3cvq6j" path="res://temporary_staging_area_please_acknowledge_its_temporary/tegu.png" id="3_1maig"]
+
+[node name="DungeonController" type="Node3D" unique_id=2028980814]
+script = ExtResource("1_cy81a")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=914934782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0494721)
+projection = 1
+size = 10.0
+
+[node name="DungeonView" type="Node3D" parent="." unique_id=1900055780]
+script = ExtResource("2_62845")
+
+[node name="Creature" type="Node3D" parent="DungeonView" unique_id=2091183903]
+
+[node name="Sprite3D" type="Sprite3D" parent="DungeonView/Creature" unique_id=1753160790]
+offset = Vector2(0, 16)
+pixel_size = 0.025
+texture_filter = 0
+texture = ExtResource("3_1maig")
+hframes = 4
+vframes = 4
